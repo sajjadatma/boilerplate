@@ -24,7 +24,9 @@ import {
     SidebarMenuItem,
     useSidebar,
 } from '@/components/ui/sidebar';
-import { signOut } from '@/lib/auth-client';
+
+import { handleLogOut } from '@/app/_actions/authActions';
+import { signOut } from '@/auth';
 import { useRouter } from 'next/navigation';
 
 export function NavUser({
@@ -109,12 +111,10 @@ export function NavUser({
                         </DropdownMenuGroup>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem
-                            onClick={() => {
-                                signOut({
-                                    fetchOptions: {
-                                        onSuccess: () => router.push('/login'),
-                                    },
-                                });
+                            onClick={async () => {
+                                await handleLogOut();
+                                await signOut();
+                                router.push('/login');
                             }}>
                             <IconLogout />
                             Log out

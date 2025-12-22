@@ -5,14 +5,11 @@ import { SectionCards } from '@/components/section-cards';
 import { SiteHeader } from '@/components/site-header';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 
-import { auth } from '@/lib/auth';
-import { headers } from 'next/headers';
+import { auth } from '@/auth';
 import data from './data.json';
 
 export default async function Page() {
-    const session = await auth.api.getSession({
-        headers: await headers(),
-    });
+    const session = await auth();
     console.log(`session:`, session);
 
     return (
