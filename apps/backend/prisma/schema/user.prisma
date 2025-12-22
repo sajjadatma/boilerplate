@@ -1,0 +1,77 @@
+model User {
+  id          String  @id @default(uuid())
+  email       String  @unique
+  name        String? @default("")
+  phone       String? @default("")
+  image       Json?   @default("{}")
+  dob         String? @default("")
+  nationality String? @default("")
+  location    String? @default("")
+  website     String? @default("#")
+  company     String? @default("")
+  gender      String? @default("")
+  password    String? // Made optional for OAuth users
+  refreshToken String?
+  tokenVersion Int       @default(0) // For invalidating all tokens
+  lastActiveAt DateTime? @map("last_active_at")
+  isVerified Boolean @default(false)
+  createdById       String?
+  createdByTenantId String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @default(now()) @updatedAt
+
+  // OAuth related fields
+  emailVerified DateTime?
+  accounts              Account[] // Add relation to accounts
+  mediaGallery MediaGallery[]
+  // Simple Single Role Management
+  role           Role         @default(ADMIN)
+  roleAssignedAt DateTime?
+  roleAssignedBy String?
+
+  status         UserStatus?  @default(ACTIVE)
+
+  @@index([email])
+  @@index([id])
+  @@index([role])
+  @@map("users")
+}
+
+model Otp {
+  id        String   @id @default(uuid())
+  email     String
+  code      String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([email])
+  @@index([email, code])
+  @@map("otp_codes")
+}
+
+// New model for OAuth accounts
+model Account {
+  id                String @id @default(uuid())
+  userId            String
+  provider          String // 'google', 'twitter', 'apple', etc.
+  providerAccountId String // ID from the provider
+  type              String @default("oauth")
+
+  // OAuth tokens
+  accessToken   String?
+  refreshToken  String?
+  expires_at    Int?
+  token_type    String?
+  scope         String?
+  id_token      String?
+  session_state String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @default(now()) @updatedAt
+  // Relation to user
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Ensure provider + providerAccountId is unique
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+  @@map("accounts")
+}
