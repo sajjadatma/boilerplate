@@ -1,19 +1,17 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { authClient } from '@/lib/auth-client';
+import { signIn } from 'next-auth/react';
 
 const OAuthButtons = () => {
     const signInWithGoogle = async () => {
-        const data = await authClient.signIn.social({
-            provider: 'google',
-            callbackURL: '/dashboard',
+        const data = await signIn('google', {
+            redirectTo: '/dashboard',
         });
     };
     const signInWithGithub = async () => {
-        const data = await authClient.signIn.social({
-            provider: 'github',
-            callbackURL: '/dashboard',
+        const data = await signIn('github', {
+            redirectTo: '/dashboard',
         });
     };
     return (

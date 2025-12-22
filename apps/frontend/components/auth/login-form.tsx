@@ -2,12 +2,12 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2 } from 'lucide-react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
 import { z } from 'zod';
 
+import { handleSignInWithCredentials } from '@/app/_actions/authActions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -19,7 +19,6 @@ import {
     FieldSeparator,
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { signIn } from '@/lib/auth-client';
 import { cn } from '@/lib/utils';
 import OAuthButtons from './o-auth-buttons';
 
@@ -35,7 +34,6 @@ export function LoginForm({
     ...props
 }: React.ComponentProps<'div'>) {
     const router = useRouter();
-    const params = useSearchParams();
     const [isPending, startTransition] = useTransition();
 
     const {
@@ -52,22 +50,14 @@ export function LoginForm({
 
     const onSubmit = async (values: LoginValues) => {
         startTransition(async () => {
-            await signIn.email(
-                {
-                    email: values.email,
-                    password: values.password,
-                    callbackURL: params.get('callbackUrl') || '/dashboard',
-                },
-                {
-                    onSuccess: () => {
-                        toast.success('Successfully logged in!');
-                        router.push(params.get('callbackUrl') || '/dashboard');
-                    },
-                    onError: ctx => {
-                        toast.error(ctx.error.message);
-                    },
-                }
+            const response = await handleSignInWithCredentials(
+                values.email,
+                values.password
             );
+            console.log(`login response`, response);
+            if (response.success) {
+                router.push('/dashboard');
+            }
         });
     };
 

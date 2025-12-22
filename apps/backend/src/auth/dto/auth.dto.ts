@@ -1,5 +1,5 @@
-import { UserRole } from '@prisma/client';
 import { ApiProperty } from '@nestjs/swagger';
+import { UserRole } from '@prisma/client';
 import {
   IsEmail,
   IsEnum,
@@ -11,14 +11,24 @@ import {
 
 export class signUpDto {
   @ApiProperty({
-    description: 'User full name',
-    example: 'John Doe',
+    description: 'User first name',
+    example: 'John',
     required: false,
     default: '',
   })
   @IsString()
   @IsOptional()
-  name: string = '';
+  firstName: string = '';
+
+  @ApiProperty({
+    description: 'User last name',
+    example: 'Doe',
+    required: false,
+    default: '',
+  })
+  @IsString()
+  @IsOptional()
+  lastName: string = '';
 
   @ApiProperty({
     description: 'User email address',
@@ -50,7 +60,8 @@ export class signUpDto {
   image: string = '';
 
   @ApiProperty({
-    description: 'Strong password containing uppercase, lowercase, number. Min 8 chars.',
+    description:
+      'Strong password containing uppercase, lowercase, number. Min 8 chars.',
     example: 'Password123',
     minLength: 8,
   })

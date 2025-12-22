@@ -104,7 +104,8 @@ export class MediaGalleryService {
           uploadedBy: {
             select: {
               id: true,
-              name: true,
+              firstName: true,
+              lastName: true,
               email: true,
             },
           },
@@ -177,7 +178,8 @@ export class MediaGalleryService {
           uploadedBy: {
             select: {
               id: true,
-              name: true,
+              firstName: true,
+              lastName: true,
               email: true,
             },
           },
@@ -229,7 +231,8 @@ export class MediaGalleryService {
         uploadedBy: {
           select: {
             id: true,
-            name: true,
+            firstName: true,
+            lastName: true,
             email: true,
           },
         },
@@ -289,7 +292,8 @@ export class MediaGalleryService {
           uploadedBy: {
             select: {
               id: true,
-              name: true,
+              firstName: true,
+              lastName: true,
               email: true,
             },
           },
@@ -483,7 +487,8 @@ export class MediaGalleryService {
           uploadedBy: {
             select: {
               id: true,
-              name: true,
+              firstName: true,
+              lastName: true,
               email: true,
             },
           },
@@ -569,7 +574,8 @@ export class MediaGalleryService {
         uploadedBy: {
           select: {
             id: true,
-            name: true,
+            firstName: true,
+            lastName: true,
             email: true,
           },
         },
@@ -590,7 +596,8 @@ export class MediaGalleryService {
         uploadedBy: {
           select: {
             id: true,
-            name: true,
+            firstName: true,
+            lastName: true,
             email: true,
           },
         },

@@ -40,7 +40,8 @@ export class RolesService {
         select: {
           id: true,
           email: true,
-          name: true,
+          firstName: true,
+          lastName: true,
           role: true,
           roleAssignedAt: true,
           roleAssignedBy: true,
@@ -70,7 +71,8 @@ export class RolesService {
       select: {
         id: true,
         email: true,
-        name: true,
+        firstName: true,
+        lastName: true,
         role: true,
         roleAssignedAt: true,
         roleAssignedBy: true,
@@ -116,7 +118,8 @@ export class RolesService {
           select: {
             id: true,
             email: true,
-            name: true,
+            firstName: true,
+            lastName: true,
             role: true,
             isVerified: true,
             createdAt: true,
@@ -225,7 +228,8 @@ export class RolesService {
           select: {
             id: true,
             email: true,
-            name: true,
+            firstName: true,
+            lastName: true,
             role: true,
           },
         }),

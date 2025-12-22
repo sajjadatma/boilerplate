@@ -17,7 +17,10 @@
         "**/*.ts",
         "**/*.tsx",
         ".next/types/**/*.ts",
-        "lib/auth.ts"
+        "lib/auth.ts",
+        "auth.js",
+        "**/*.js",
+        "*.js"
     ],
     "exclude": ["node_modules"]
 }

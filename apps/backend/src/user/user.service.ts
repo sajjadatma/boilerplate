@@ -36,7 +36,8 @@ export class UserService {
       const users = await this.prisma.user.findMany({
         select: {
           id: true,
-          name: true,
+          firstName: true,
+          lastName: true,
           email: true,
           image: true,
           role: true,
@@ -259,7 +260,8 @@ export class UserService {
         },
         select: {
           id: true,
-          name: true,
+          firstName: true,
+          lastName: true,
           email: true,
           role: true,
           status: true,
@@ -305,7 +307,8 @@ export class UserService {
         },
         select: {
           id: true,
-          name: true,
+          firstName: true,
+          lastName: true,
           email: true,
           role: true,
           status: true,

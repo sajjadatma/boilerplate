@@ -89,7 +89,7 @@ async function bootstrap() {
     optionsSuccessStatus: 200,
   });
 
-  const PORT = configService.get<number>('SERVER_PORT') || 50001;
+  const PORT = configService.get<number>('SERVER_PORT') || 5000;
   await app.listen(PORT);
 
   console.log(`Application is running on: ${await app.getUrl()}`);

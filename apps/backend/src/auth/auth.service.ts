@@ -56,11 +56,11 @@ export class AuthService {
 
     const [accessToken, refreshToken] = await Promise.all([
       this.jwtService.signAsync(payload, {
-        expiresIn: this.config.get('accessToken_EXPIRES_IN', '15m'),
+        expiresIn: this.config.get('ACCESS_TOKEN_EXPIRES_IN', '15m'),
         secret: this.config.get('JWT_ACCESS_SECRET'),
       }),
       this.jwtService.signAsync(payload, {
-        expiresIn: this.config.get('refreshToken_EXPIRES_IN', '7d'),
+        expiresIn: this.config.get('REFRESH_TOKEN_EXPIRES_IN', '7d'),
         secret: this.config.get('JWT_REFRESH_SECRET'),
       }),
     ]);
@@ -355,7 +355,8 @@ export class AuthService {
 
     return {
       id: user.id,
-      name: user.name,
+      firstName: user.firstName,
+      lastName: user.lastName,
       email: user.email,
       role: user.role,
       accessToken: tokens.accessToken,
@@ -422,8 +423,11 @@ export class AuthService {
 
           // Update user profile with OAuth data if needed
           const updateData: any = {};
-          if (!user.name && profile.name) {
-            updateData.name = profile.name;
+          if (!user.firstName && profile.firstName) {
+            updateData.firstName = profile.firstName;
+          }
+          if (!user.lastName && profile.lastName) {
+            updateData.lastName = profile.lastName;
           }
           if (!user.image && profile.image) {
             updateData.image = JSON.parse(JSON.stringify(profile.image));
@@ -470,7 +474,8 @@ export class AuthService {
         // Create new user and account (only if no user exists with this email)
         user = await this.prisma.user.create({
           data: {
-            name: profile.name || '',
+            firstName: profile.firstName || '',
+            lastName: profile.lastName || '',
             email: profile.email,
             image: profile.image
               ? JSON.parse(JSON.stringify(profile.image))
@@ -508,7 +513,8 @@ export class AuthService {
 
       return {
         id: user.id,
-        name: user.name,
+        firstName: user.firstName,
+        lastName: user.lastName,
         email: user.email,
         role: user.role,
         accessToken: generatedTokens.accessToken,
@@ -603,7 +609,8 @@ export class AuthService {
         where: { id: userId },
         select: {
           id: true,
-          name: true,
+          firstName: true,
+          lastName: true,
           email: true,
           image: true,
           isVerified: true,

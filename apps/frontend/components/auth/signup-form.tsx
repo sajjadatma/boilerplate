@@ -2,12 +2,14 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2 } from 'lucide-react';
-import { useRouter, useSearchParams } from 'next/navigation';
 import { useTransition } from 'react';
 import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
 import { z } from 'zod';
 
+import {
+    handleSignInWithCredentials,
+    handleSignupWithCredentials,
+} from '@/app/_actions/authActions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -19,8 +21,8 @@ import {
     FieldSeparator,
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { signUp } from '@/lib/auth-client';
 import { cn } from '@/lib/utils';
+import { useRouter } from 'next/navigation';
 import OAuthButtons from './o-auth-buttons';
 
 const signupSchema = z
@@ -51,7 +53,6 @@ export function SignupForm({
     ...props
 }: React.ComponentProps<'div'>) {
     const router = useRouter();
-    const params = useSearchParams();
     const [isPending, startTransition] = useTransition();
 
     const {
@@ -71,21 +72,23 @@ export function SignupForm({
 
     const onSubmit = async (values: SignupValues) => {
         startTransition(async () => {
-            await signUp.email({
+            const response = await handleSignupWithCredentials({
                 email: values.email,
                 password: values.password,
-                name: `${values.firstName} ${values.lastName}`,
-                callbackURL: params.get('callbackUrl') || '/dashboard',
-                fetchOptions: {
-                    onError: ctx => {
-                        toast.error(ctx.error.message);
-                    },
-                    onSuccess: () => {
-                        toast.success('Successfully signed up!');
-                        router.push(params.get('callbackUrl') || '/dashboard');
-                    },
-                },
+                firstName: values.firstName,
+                lastName: values.lastName,
+                confirmPassword: values.confirmPassword,
             });
+            console.log(`sign up response`, response);
+            if (response.success) {
+                const response = await handleSignInWithCredentials(
+                    values.email,
+                    values.password
+                );
+                if (response.success) {
+                    router.push('/dashboard');
+                }
+            }
         });
     };
 

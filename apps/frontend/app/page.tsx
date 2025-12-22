@@ -200,15 +200,16 @@ export default function Page() {
                     </div>
 
                     <div className='flex items-center gap-4'>
-                        <Button
-                            variant='ghost'
-                            size='sm'
+                        <Link
+                            href='/login'
                             className='hidden md:flex text-gray-400 hover:text-white'>
                             Sign in
-                        </Button>
-                        <Button className='rounded-full h-9 px-5 text-[11px] font-bold tracking-wide text-[#050505] bg-[#00b7a8] hover:bg-[#00b7a8]/90 transition-all border-none'>
+                        </Link>
+                        <Link
+                            href='/sign-up'
+                            className='rounded-full flex justify-center items-center h-9 px-5 text-[11px] font-bold tracking-wide text-[#050505] bg-[#00b7a8] hover:bg-[#00b7a8]/90 transition-all border-none'>
                             GET STARTED
-                        </Button>
+                        </Link>
                     </div>
                 </div>
             </nav>

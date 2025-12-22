@@ -1,8 +1,9 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
 import { JwtModule } from '@nestjs/jwt';
 import { ScheduleModule } from '@nestjs/schedule';
-import { ThrottlerModule } from '@nestjs/throttler';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AuthModule } from './auth/auth.module';
 import { JwtOrApiKeyGuard } from './auth/guards/jwt-or-api-key.guard';
 import { AccessTokenStrategy, RefreshTokenStrategy } from './auth/strategies';
@@ -36,7 +37,7 @@ import { UserService } from './user/user.service';
     ThrottlerModule.forRoot([
       {
         ttl: 60000, // 1 minute
-        limit: 50, // 20 uploads per minute
+        limit: 20, // 20 requests per minute
       },
     ]),
     ScheduleModule.forRoot(),
@@ -67,6 +68,10 @@ import { UserService } from './user/user.service';
     MediaGalleryService,
 
     JwtOrApiKeyGuard,
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
+    },
   ],
   controllers: [
     UserController,

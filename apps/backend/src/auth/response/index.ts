@@ -14,8 +14,11 @@ export class AuthResponse {
   @ApiProperty({ description: 'User ID' })
   id: string;
 
-  @ApiProperty({ description: 'User Name', nullable: true })
-  name: string | null;
+  @ApiProperty({ description: 'User First Name', nullable: true })
+  firstName: string | null;
+
+  @ApiProperty({ description: 'User Last Name', nullable: true })
+  lastName: string | null;
 
   @ApiProperty({ description: 'User Email' })
   email: string;
